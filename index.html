@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Steal a Power</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+</head>
+<body>
+  <!-- MAIN MENU -->
+  <div id="menu-screen">
+    <div class="menu-bg"></div>
+    <div class="menu-content">
+      <h1 class="game-title">STEAL A POWER</h1>
+      <p class="subtitle">Tag. Steal. Dominate.</p>
+      <div class="menu-buttons">
+        <button class="menu-btn primary" id="btn-ffa">FREE FOR ALL</button>
+        <button class="menu-btn" id="btn-last-stand">LAST PLAYER STANDING</button>
+        <button class="menu-btn" id="btn-boss">BOSS MODE</button>
+      </div>
+      <div class="map-select">
+        <h3>SELECT MAP</h3>
+        <div class="map-options">
+          <button class="map-btn selected" data-map="islands">Floating Islands</button>
+          <button class="map-btn" data-map="rooftops">City Rooftops</button>
+          <button class="map-btn" data-map="lava">Lava Arena</button>
+        </div>
+      </div>
+      <div class="controls-info">
+        <h3>CONTROLS</h3>
+        <div class="controls-grid">
+          <span class="key">WASD</span><span>Move</span>
+          <span class="key">SPACE</span><span>Use Power</span>
+          <span class="key">SHIFT</span><span>Attack / Steal</span>
+          <span class="key">E</span><span>Dash</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME CANVAS -->
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="power-display">
+      <div id="power-icon"></div>
+      <div id="power-info">
+        <span id="power-name">No Power</span>
+        <div id="cooldown-bar"><div id="cooldown-fill"></div></div>
+      </div>
+    </div>
+    <div id="stats-display">
+      <div class="stat"><span class="stat-label">STEALS</span><span id="steal-count">0</span></div>
+      <div class="stat"><span class="stat-label">KILLS</span><span id="kill-count">0</span></div>
+      <div class="stat"><span class="stat-label">ALIVE</span><span id="alive-time">0:00</span></div>
+    </div>
+    <div id="minimap-container">
+      <canvas id="minimap" width="160" height="120"></canvas>
+    </div>
+  </div>
+
+  <!-- LEADERBOARD -->
+  <div id="leaderboard" class="hidden">
+    <h3>LEADERBOARD</h3>
+    <div id="leaderboard-entries"></div>
+  </div>
+
+  <!-- KILL FEED -->
+  <div id="kill-feed" class="hidden"></div>
+
+  <!-- EVENT BANNER -->
+  <div id="event-banner" class="hidden"></div>
+
+  <!-- DEATH SCREEN -->
+  <div id="death-screen" class="hidden">
+    <h2>ELIMINATED</h2>
+    <p id="death-message"></p>
+    <p>Respawning in <span id="respawn-timer">3</span>...</p>
+  </div>
+
+  <!-- GAME OVER -->
+  <div id="game-over" class="hidden">
+    <h1>GAME OVER</h1>
+    <div id="final-stats"></div>
+    <button class="menu-btn primary" id="btn-play-again">PLAY AGAIN</button>
+    <button class="menu-btn" id="btn-main-menu">MAIN MENU</button>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/powers.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
